@@ -123,6 +123,7 @@ footer{font-size:13px;color:var(--mute)}
 .qzn{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px}.qzq{font-weight:500;margin:3px 0 8px;font-size:16px;line-height:1.45}.qzo .opt{min-height:40px;font-size:15px;margin:5px 0;padding:6px 12px}.qze{font-size:15px;margin:8px 0 0}.qze:empty{display:none}
 .fbox{background:var(--bg);border:1px solid var(--rule);padding:12px 14px;margin-bottom:14px;font-family:"Source Serif 4",serif;font-size:18px;line-height:1.5}.fbox small{display:block;font-family:Inter,sans-serif;font-size:13px;color:var(--mute);margin-bottom:4px}
 .cyc{margin:0;padding-left:1.3em;font-size:14px}.cyc li{margin:6px 0}.cyc li.hot{color:var(--red)}.cyc li.hot b{color:var(--red)}
+.vids{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 34px}.vid{display:flex;align-items:center;gap:14px;padding:12px 18px 12px 14px;border:1px solid var(--rule);background:var(--bg);text-decoration:none;color:var(--ink);max-width:560px;min-height:44px}.vid:hover{border-color:var(--red)}.vid i{flex:none;width:40px;height:28px;border-radius:7px;background:var(--red);position:relative}.vid i::after{content:"";position:absolute;left:16px;top:8px;border-left:11px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}.vid span{font-weight:600;font-size:15px;line-height:1.35}.vid small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
 .pic{margin:0}.pic figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:70ch}
 .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ink)}.seg button{border:0;min-height:36px;font-size:14px}.seg button.on{background:var(--ink);color:var(--bg)}
 .mx td,.mx th{text-align:center;white-space:normal}.mx td:first-child,.mx th:first-child{text-align:left;font-weight:500}
@@ -185,6 +186,7 @@ footer{font-size:13px;color:var(--mute)}
     <figure class="pic" style="max-width:820px;margin-top:10px"><svg id="lexSvg" viewBox="0 0 680 190" width="100%" role="img" aria-label="Investor gives capital to a corporation and expects a return; one rate goes by four names"></svg>
     <figcaption>One rate, four names. What the investor requires is exactly what the corporation must earn on the money: the hurdle the project has to clear.</figcaption></figure>
     <div class="exbox" style="margin-top:18px"><div class="exh">This page’s running example: the packaging line</div><div class="exg"><div><span>Cost today (year 0)</span><b>$50,000</b></div><div><span>Cash flow, year 1</span><b>$15,000</b></div><div><span>Cash flow, year 2</span><b>$18,000</b></div><div><span>Cash flow, year 3</span><b>$20,000</b></div><div><span>Cash flow, year 4</span><b>$12,000</b></div><div><span>Cash flow, year 5</span><b>$8,000</b></div><div><span>Hurdle rate</span><b>10%</b></div></div><p class="exn" style="padding-top:8px">Illustrative. A manufacturer is deciding whether to spend $50,000 on an automated packaging line. Automating cuts labor and wasted materials, and the faster line lets the plant ship more product. The firm expects those savings and extra sales to produce after-tax cash flows of $15,000 in year 1, rising to $20,000 in year 3 as volume ramps up, then falling to $12,000 and $8,000 as the equipment ages and maintenance costs climb. After five years the line is worn out, with no resale value. Every tool on this page is applied to this same project, so you can compare their answers.</p></div>
+    <div id="vid-cb" style="margin-top:18px"></div>
   </div>
 
   <div class="band alt">
@@ -1040,6 +1042,8 @@ PR.wacc={types:[
   ['A stock with a beta of 0.6 is expected to earn…',['More than the market','Less than the market','Exactly the risk-free rate','Nothing'],1,'It carries less systematic risk than the market (β = 1), so its risk premium is 0.6 × ERP.'],
   ['WACC is 9.5%. A project with the same risk as the firm has an IRR of 8.7%. You should…',['Accept it','Reject it: it does not cover the cost of capital','Lower the WACC','Raise the IRR'],1,'WACC is the hurdle rate the project must clear.']]};
 
+const VIDEOS={fcff:[['Understanding Free Cash Flows to the Firm','zMeNH0LKPRs','42 min']],forecasting:[['Percentage of Sales and Forecasting Sales Lecture','CER3JYMr3qY','64 min']],tvm:[['Time Value of Money Lecture','Eq1wiktmBZM','72 min']],bonds:[['Bonds Lecture','tlVc1WNvN78','78 min']],stocks:[['Stock Valuation Basics Lecture','vY-tcCZF5TM','83 min']],'capital-budgeting':[['Capital Budgeting Basics','r-e11tSDRzA','67 min']],'relevant-cash-flows':[['Relevant Cash Flows','t107Dgful2I','25 min'],['Instructions for Relevant Cash Flows (Rental Property) In-Class Lab','URChKjrS2_o','20 min','Watch the in-class lab instructions']],wacc:[['WACC Lecture','-c8WcVbnnlw','63 min']]};
+const vidHTML=id=>VIDEOS[id]?`<div class="vids">${VIDEOS[id].map(([t,v,m,lab])=>`<a class="vid" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener"><i aria-hidden="true"></i><span><small>${lab||'Watch the recorded lecture'} · ${m} · YouTube</small>BYU EMBA 520 ${t}</span></a>`).join('')}</div>`:'';
 const WORTH={'asset-valuation':'Something is worth it when its value exceeds its price. This lecture asks what value is in the first place.',fcff:'You can’t judge whether something is worth it until you know which cash it actually puts in its owners’ pockets.',
  forecasting:'Worth it depends on the future, so we forecast the statements that will produce the cash.',
  tvm:'A dollar later is not a dollar now. Whether something is worth it has to be judged in today’s dollars.',
@@ -1058,7 +1062,7 @@ $('#stubs').innerHTML=L.filter(l=>!l.full).map(l=>`<section class="page" id="p-$
  <p class="lede">${l.big}</p></div>
  <div class="band alt"><div class="grid g2"><div><h2>Key ideas</h2><ul>${l.con.map(c=>`<li>${c}</li>`).join('')}</ul></div>
  <div><h2>Key equations</h2>${l.f.map(f=>`<div class="card" style="margin-bottom:10px"><span class="eq" style="font-size:20px">${f}</span></div>`).join('')}</div></div>${LEARN[l.id]?`<p style="margin-top:18px">Need more than a summary? <button class="sm" data-jump="learn-${l.id}">Go to the walkthroughs ↓</button></p>`:''}</div>
- ${LEARN[l.id]?`<div class="band" id="learn-${l.id}">${LEARN[l.id].map(m=>m.html).join('')}</div>`:''}
+ ${LEARN[l.id]?`<div class="band" id="learn-${l.id}">${vidHTML(l.id)}${LEARN[l.id].map(m=>m.html).join('')}</div>`:''}
  ${PR[l.id]?practiceHTML(l.id):''}</section>`).join('');
 $$('[data-eq]').forEach(e=>{const v=e.dataset.eq;e.innerHTML=eqHTML(v==='all'?'all':v.split(','),v.split(',').includes('v'))});
 
@@ -1284,6 +1288,7 @@ const QZ=[['The packaging line has an NPV of about $6,700 at 10%. What does that
  ['Cells B1:B6 hold the time-0 outlay through year 5. What is wrong with =NPV(10%, B1:B6)?',['Nothing','It discounts every cash flow one period too many','It ignores the outlay','NPV needs a monthly rate'],1,'Excel treats the first value as arriving at the end of period 1. Use =NPV(10%, B2:B6) + B1.'],
  ['What does the payback period ignore?',['The initial outlay','Time value and cash flows after the cutoff','The size of early cash flows','Nothing'],1,'Payback is easy to explain, but it gives no weight to timing within the period and none to anything after the cutoff.'],
  ['Which statement about reinvestment assumptions is correct?',['NPV assumes reinvestment at the IRR','IRR assumes reinvestment at the IRR; NPV at the discount rate','Both assume reinvestment at 0%','MIRR assumes reinvestment at the IRR'],1,'This is one reason MIRR exists: it reinvests at r, as NPV does.']];
+$('#vid-cb').innerHTML=vidHTML('capital-budgeting');
 rows();lab();ab();newP();initQuiz('qz-cb',QZ);npvPic();pbPic();route();
 $$('[data-jump]').forEach(b=>{const go=()=>document.getElementById(b.dataset.jump).scrollIntoView({behavior:'smooth'});b.onclick=go;b.onkeydown=e=>{if(e.key==='Enter')go()}});
 Object.values(LEARN).flat().forEach(m=>{try{m.init()}catch(e){console.error(e)}});
